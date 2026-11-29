@@ -35,15 +35,19 @@ version: 0.1.0
 targets: [codex, claude]
 dependencies:
   apm:
-    - git: https://github.com/kiao-lp/skill-kiao-agentic-resources.git
+    - alias: kiao-agentic-resources
+      git: https://github.com/kiao-lp/skill-kiao-agentic-resources.git
       ref: v1.0.0
 ```
 
 Use an **exact tag** for a named release or a **full commit SHA** for an exact revision.
-A branch or an omitted ref follows a moving Git source on resolution. A relative `path:` entry,
-such as `path: ../skill-example`, resolves against the declaring package and is useful for
-testing a working copy. `dependencies.mcp` declares MCP servers. A Git package that ships an
-MCP server can itself be listed under `dependencies.apm`.
+A branch or an omitted ref follows a moving Git source on resolution. The optional `alias`
+names this dependency in the consumer. A relative `path:` entry, such as
+`path: ../skill-example`, resolves against the declaring package. For a local test of a committed
+single-skill package, export the tree with `git archive` and point `path:` at the export. APM
+deploys the companion files from that directory along with `SKILL.md`. `dependencies.mcp`
+declares MCP servers. A Git package that ships an MCP server can itself be listed under
+`dependencies.apm`.
 [Dependency formats](https://microsoft.github.io/apm/consumer/install-packages/)
 
 1. Run **`apm install`** from the consumer. It resolves new or changed requests and generally
